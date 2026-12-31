@@ -252,11 +252,11 @@ test('keyboard focus and its focus ring stay above the bottom mask', async ({ pa
   }
 });
 
-// 탭(경력 · 학력 · 기술)은 WAI-ARIA 탭 패턴대로 선택된 탭만 Tab 정지점이고 방향키 · Home · End로 옮긴다.
+// 탭(경력 · 학력 · 교육 · 기술)은 WAI-ARIA 탭 패턴대로 선택된 탭만 Tab 정지점이고 방향키 · Home · End로 옮긴다.
 test('pane tabs move with arrow, Home and End keys', async ({ page }) => {
   await page.goto('/');
-  const tabs = page.getByRole('tablist', { name: '경력 · 학력 · 기술' }).getByRole('tab');
-  await expect(tabs).toHaveCount(3);
+  const tabs = page.getByRole('tablist', { name: '경력 · 학력 · 교육 · 기술' }).getByRole('tab');
+  await expect(tabs).toHaveCount(4);
   await expect(tabs.nth(0)).toHaveAttribute('tabindex', '0');
   await expect(tabs.nth(1)).toHaveAttribute('tabindex', '-1');
   await tabs.nth(0).focus();
@@ -265,11 +265,11 @@ test('pane tabs move with arrow, Home and End keys', async ({ page }) => {
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel', { name: '학력' })).toBeVisible();
   await page.keyboard.press('End');
-  await expect(tabs.nth(2)).toBeFocused();
+  await expect(tabs.nth(3)).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(tabs.nth(0)).toBeFocused();
   await page.keyboard.press('ArrowLeft');
-  await expect(tabs.nth(2)).toBeFocused();
+  await expect(tabs.nth(3)).toBeFocused();
   await page.keyboard.press('Home');
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Tab');

@@ -13,6 +13,7 @@ export const introduction = [
 export const education = [
   { period: '2026.03 — 2027.08 (재학중)', title: '성균관대학교 일반대학원', sub: '퀀트응용경제학과 · 석사', lines: [] as string[] },
   { period: '2018.03 — 2023.02 (졸업)', title: '경희대학교', sub: '생체의공학과 · 학사', lines: ['Thesis - Comparative Study of CNN Models for Liver Tumor Image Classification (2022)'] },
+  { period: '2015.03 — 2017.02 (졸업)', title: '한서항공직업전문학교', sub: '항공정비과 · 전문학사', lines: [] as string[] },
 ];
 
 // 기술 스택: 기준 이력서(port/main)의 분류와 실무 표시를 따른다. work=true는 실무(효성에프엠에스)에서 사용.

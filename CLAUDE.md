@@ -30,6 +30,7 @@
 - 방식을 제안하기 전에 이 사이트의 실제 데이터를 먼저 측정한다.
 - 로컬 개발 서버(`pnpm dev`, http://localhost:3000)는 켜 둔다. 재시작은 3000 포트 프로세스를 끄고 `.next/dev`를 지운 뒤 띄운다.
 - 로컬 작업을 시작할 때 `port/INDEX.md`가 있으면 먼저 읽고, 그 안의 안내에 따라 필요한 문서만 연다. `port/`의 내용은 공개 문서 · 코드 · 커밋 메시지에 옮기지 않는다.
+- 시작할 때 `port/main/career-discussion.md`를 읽는다. 커리어 선호와 강점 해석을 이어서 논의하기 위한 작업 가설이며 확정 결론으로 취급하지 않는다. 최신 지시를 우선하고 이미 정리된 질문을 반복하지 않는다.
 - 작업 인계는 `port/handoff/YYYY-MM-DD.md`(날짜별 한 파일)로 한다.
   - 시작: 날짜가 가장 최근인 인계 파일을 읽고 그 `해야 할 일`부터 이어 간다.
   - 갱신: 파일을 바꾸는 작업을 마치면 다음 세션에서 모르면 실수하거나 같은 일을 다시 하게 되는 내용만 오늘 날짜 인계 파일에 적는다. 오늘 파일이 없으면 가장 최근 파일의 `해야 할 일` · `보류` · `주의점`을 옮겨 와 새로 만든다. 지난 날짜 파일은 고치지 않는다.
@@ -89,11 +90,12 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
 ### 홈
 - 탭 제목 `김상훈 | 개발자 포트폴리오`.
 - 사이드바 목차와 영역 머리는 파일 이름(`navItems[].file`): `about.md · experience/ · tasks/ · side-projects/ · posts/ · contact.md`. 탭으로 나뉜 영역은 폴더(`/`)로 표시한다.
-- experience: `경력 / 학력 / 기술` 탭.
+- experience: `경력 / 학력 / 교육 / 기술` 탭.
   - 경력은 회사 · 직함 · 역할 3줄.
   - 학력은 `resume-data.ts`의 `education`(이력서와 공용).
+  - 교육은 `profile-data.ts`의 `training`(기간 · 과정 · 기관 · 시간).
   - 기술은 `site-data.tsx`의 `majorSkills`: AI · Collaboration · Language · Framework · Etc 순. 실무가 아닌 것도 섞어 보여 준다. Etc는 Oracle · Kafka · Elasticsearch · Kubernetes · AWS.
-- tasks: `프로젝트 / 회사` 두 탭(회사 탭 이름은 `company.name`). 프로젝트는 신규 구축 2건이고, 두 탭 모두 설명까지 보여 준다.
+- tasks: `프로젝트 / 회사` 두 탭(회사 탭 이름은 `company.name`). 프로젝트는 신규 구축 3건(세무사CMS+ · 브랜치매니저 · 전자계약)이고, 두 탭 모두 설명까지 보여 준다.
 - `PaneTabs`는 WAI-ARIA 탭 패턴이다. 선택된 탭만 Tab 정지점이고, ← → Home End로 옮긴다. 탭 내용은 tabIndex 0이고, 숨은 탭 내용도 HTML에 들어 있다.
 - side-projects: 슬라이드는 `project-carousel.tsx`의 `ProjectSlide` 컴포넌트다. 왼쪽은 `context` · `title`, 오른쪽은 CSS 브라우저 틀 안의 캡처 `image`.
   - 캡처는 WebP다: CMS+ · Salesync는 `screen.webp`, 나머지는 `preview.webp`. 새 프로젝트는 캡처 한 장과 데이터만 추가한다.

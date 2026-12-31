@@ -1,11 +1,12 @@
 import { PaneTabs } from '@/shared/ui/pane-tabs';
 import { company, companyRoles } from '@/shared/data/career-data';
 import { education } from '@/shared/data/resume-data';
+import { training } from '@/shared/data/profile-data';
 import { majorSkills } from '@/shared/data/site-data';
 
 // 회사 정보는 이력서 1쪽 경력 칸과 같은 데이터·구성(회사·기간·직함·역할 3줄)으로 보여 준다.
 // 프로젝트와 주요 과제는 아래 tasks 영역(widgets/tasks)에 있다.
-// tasks처럼 머리를 `경력 / 학력 / 기술` 탭으로 나눈다. 학력은 이력서와 같은 데이터(resume-data.ts education)를 쓴다.
+// tasks처럼 머리를 `경력 / 학력 / 교육 / 기술` 탭으로 나눈다. 학력은 이력서와 같은 데이터(resume-data.ts education), 교육은 profile-data.ts training을 쓴다.
 const career = (
   <>
     <p className='flex flex-wrap items-baseline justify-between gap-x-3'>
@@ -26,13 +27,37 @@ const career = (
   </>
 );
 
+// 학력은 교육 탭과 같은 배치다. 기간 끝의 상태((재학중) · (졸업))는 학교 이름 오른쪽에 기간과 같은 글꼴로 둔다.
 const school = (
-  <dl className='grid gap-y-3 sm:grid-cols-[auto_auto_1fr] sm:gap-x-4'>
-    {education.map((e) => (
-      <div key={e.title} className='grid sm:contents'>
-        <dt className='font-code text-[13px] tabular-nums text-muted'>{e.period.replaceAll(' — ', ' – ')}</dt>
-        <dd className='font-semibold text-fg-strong'>{e.title}</dd>
-        <dd>{e.sub}</dd>
+  <dl className='grid gap-y-3 sm:grid-cols-[auto_1fr] sm:gap-x-4'>
+    {education.map((e) => {
+      const [, period, status] = e.period.match(/^(.*?)\s*(\(.+\))?$/) ?? [];
+      return (
+        <div key={e.title} className='grid sm:contents'>
+          <dt className='font-code text-[13px] tabular-nums text-muted'>{period.replaceAll(' — ', ' – ')}</dt>
+          <dd>
+            <span className='block'>
+              <span className='font-semibold text-fg-strong'>{e.title}</span>
+              {status && <span className='ml-2 font-code text-[13px] tabular-nums text-muted'>{status}</span>}
+            </span>
+            <span className='block text-muted'>{e.sub}</span>
+          </dd>
+        </div>
+      );
+    })}
+  </dl>
+);
+
+// 교육 기간은 학력과 같게 연 · 월까지만 보여 준다. 과정 이름이 길어 기관 · 시간은 아랫줄에 둔다.
+const course = (
+  <dl className='grid gap-y-3 sm:grid-cols-[auto_1fr] sm:gap-x-4'>
+    {training.map((t) => (
+      <div key={t.id} className='grid sm:contents'>
+        <dt className='font-code text-[13px] tabular-nums text-muted'>{t.period.replace(/(\d{4}\.\d{2})\.\d{2}/g, '$1').replaceAll(' — ', ' – ')}</dt>
+        <dd>
+          <span className='block font-semibold text-fg-strong'>{t.title}</span>
+          <span className='block text-muted'>{t.org} · {t.hours}</span>
+        </dd>
       </div>
     ))}
   </dl>
@@ -59,10 +84,11 @@ export default function Experience() {
     <PaneTabs
       id='experience'
       name='experience'
-      ariaLabel='경력 · 학력 · 기술'
+      ariaLabel='경력 · 학력 · 교육 · 기술'
       tabs={[
         { key: 'career', label: '경력', content: career },
         { key: 'education', label: '학력', content: school },
+        { key: 'training', label: '교육', content: course },
         { key: 'tech', label: '기술', content: tech },
       ]}
     />
