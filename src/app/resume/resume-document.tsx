@@ -134,7 +134,10 @@ export default function ResumeDocument() {
             })}
           </article>)}
         </section>
-        <OtherEntries kind='교육' /><OtherEntries kind='수상' /><OtherEntries kind='자격증' />
+        <OtherEntries kind='교육' />
+      </Sheet>
+      <Sheet title='기타' titleOffset='1'>
+        <OtherEntries kind='수상' /><OtherEntries kind='자격증' />
       </Sheet>
     </ResumePager></main>
   </DocumentShell>;
