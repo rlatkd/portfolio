@@ -24,10 +24,28 @@ const fonts = [
   },
 ];
 
+// 한글 글꼴 Portfolio Hangul = IBM Plex Sans KR 1.001(assets/fonts/IBMPlexSansKR-*.woff2, SIL OFL 1.1)에서 사이트에 쓰인 한글만 남긴 것.
+// 화면에는 global.css unicode-range로 한글에만 쓰이고, 영문 · 숫자는 Portfolio Sans · JetBrains Mono 그대로다.
+// 'Plex'는 예약 이름(Reserved Font Name)이라 수정 버전 이름은 Portfolio Hangul로 바꾼다. 라이선스 전문은 public/fonts/OFL-IBM-Plex.txt.
+const HANGUL = /[\u1100-\u11FF\u3130-\u318F\uA960-\uA97F\uAC00-\uD7A3\uD7B0-\uD7FF]/u;
+const hangulFonts = [
+  {
+    source: 'assets/fonts/IBMPlexSansKR-Medium.woff2',
+    target: 'public/fonts/portfolio-hangul-medium.woff2',
+    names: { 1: 'Portfolio Hangul Medium', 2: 'Regular', 3: '1.001;Portfolio Hangul Medium', 4: 'Portfolio Hangul Medium', 6: 'PortfolioHangul-Medium', 16: 'Portfolio Hangul', 17: 'Medium' },
+  },
+  {
+    source: 'assets/fonts/IBMPlexSansKR-Bold.woff2',
+    target: 'public/fonts/portfolio-hangul-bold.woff2',
+    names: { 1: 'Portfolio Hangul', 2: 'Bold', 3: '1.001;Portfolio Hangul Bold', 4: 'Portfolio Hangul Bold', 6: 'PortfolioHangul-Bold', 16: 'Portfolio Hangul', 17: 'Bold' },
+  },
+];
+
 const characters = collectSiteCharacters();
-for (const font of fonts) {
+const hangulCharacters = [...characters].filter(character => HANGUL.test(character)).join('');
+for (const font of [...fonts, ...hangulFonts.map(font => ({ ...font, characters: hangulCharacters }))]) {
   // 1) 쓰인 글자만 남긴다(OpenType 기능은 모두 유지: 숫자 폭 맞춤 tnum 등). 2) 이름을 바꾼다. 3) 글자는 그대로 두고 woff2로 묶는다.
-  const subset = await subsetFont(await fs.readFile(font.source), characters, { targetFormat: 'truetype', preserveNameIds: KEEP_NAME_IDS });
+  const subset = await subsetFont(await fs.readFile(font.source), font.characters ?? characters, { targetFormat: 'truetype', preserveNameIds: KEEP_NAME_IDS });
   const renamed = renameFont(subset, font.names);
   const woff2 = await subsetFont(renamed, '', { keepAllGlyphs: true, targetFormat: 'woff2', preserveNameIds: KEEP_NAME_IDS });
   await fs.writeFile(font.target, woff2);

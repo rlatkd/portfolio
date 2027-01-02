@@ -13,8 +13,8 @@ test('every character the site can show is included in the body font', () => {
 });
 
 test('body font files exist for both weights and stay small', () => {
-  for (const weight of ['medium', 'bold']) {
-    const size = fs.statSync(`public/fonts/portfolio-sans-${weight}.woff2`).size;
-    assert.ok(size > 10_000 && size < 200_000, `${weight}: ${size} bytes`);
+  for (const file of ['portfolio-sans-medium', 'portfolio-sans-bold', 'portfolio-hangul-medium', 'portfolio-hangul-bold']) {
+    const size = fs.statSync(`public/fonts/${file}.woff2`).size;
+    assert.ok(size > 10_000 && size < 200_000, `${file}: ${size} bytes`);
   }
 });

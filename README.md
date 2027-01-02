@@ -2,16 +2,16 @@
 
 금융 도메인 소프트웨어 엔지니어 김상훈의 포트폴리오와 기술 블로그입니다. 실무에서 수행한 프로젝트와 개선 과제, 사이드 프로젝트, 개발하며 남긴 기록을 한곳에서 제공합니다.
 
-[포트폴리오](https://www.sanghunkim.com) · [블로그](https://www.sanghunkim.com/posts) · [이력서](https://www.sanghunkim.com/resume) · [RSS](https://www.sanghunkim.com/rss)
+[포트폴리오](https://www.sanghunkim.com) · [블로그](https://www.sanghunkim.com/posts) · [RSS](https://www.sanghunkim.com/rss)
 
 ## 주요 기능
 
 ### 포트폴리오
 
-VS Code 편집기를 모티브로 사이드바 목차와 파일 탭 형태의 영역을 구성했습니다. 경력·학력·교육·기술과 회사에서 수행한 과제를 탭으로 구분하고, 사이드 프로젝트는 화면 캡처와 프로젝트 데이터를 조합한 캐러셀로 소개합니다.
+VS Code 편집기를 모티브로 사이드바 목차와 파일 탭 형태의 영역을 구성했습니다. 경력·학력·교육·수상·기술과 회사에서 수행한 과제를 탭으로 구분하고, 사이드 프로젝트는 화면 캡처와 프로젝트 데이터를 조합한 캐러셀로 소개합니다.
 
 - `about.md`: 소개와 업무에서 중요하게 생각하는 기준
-- `experience/`: 경력·학력·교육·기술
+- `experience/`: 경력·학력·교육·수상·기술
 - `tasks/`: 회사 프로젝트와 주요 과제
 - `side-projects/`: 사이드 프로젝트 소개와 저장소 링크
 - `posts/`: 최근 기술 블로그 글
@@ -35,7 +35,7 @@ Velog의 글을 저장소에 동기화해 서비스합니다. 별도 데이터�
 
 `/resume`에서 A4 비율의 문서를 제공합니다. 페이지 이동·확대·너비 맞춤을 지원하며, 현재 페이지와 배율은 URL에 보존합니다. 인쇄 버튼은 브라우저 인쇄(PDF로 저장)를 사용하며, 인쇄 시 보기 도구를 숨기고 전체 페이지를 출력합니다. A4 용지 설정을 무시하는 기기에서는 페이지를 인쇄 영역에 맞춰 축소하고, 인쇄를 지원하지 않는 앱 내 브라우저에서는 외부 브라우저로 여는 방법을 안내합니다.
 
-이력서는 `noindex`로 설정하고 사이트맵에서 제외합니다.
+이력서는 `noindex`로 설정하고 사이트맵에서 제외합니다. 운영 사이트(Vercel 배포)에서는 제공하지 않고 로컬에서만 열립니다.
 
 ## 기술과 구현 구조
 
@@ -44,7 +44,7 @@ Velog의 글을 저장소에 동기화해 서비스합니다. 별도 데이터�
 | 실행 환경 | Node.js 22.x · pnpm 11.9.0 |
 | 애플리케이션 | Next.js 16.4 · React 19.3 · TypeScript |
 | 스타일 | Tailwind CSS · CSS Modules · 시맨틱 색상 토큰 |
-| 글꼴 | Portfolio Sans(Pretendard 서브셋) · JetBrains Mono |
+| 글꼴 | Portfolio Sans(Pretendard 서브셋) · Portfolio Hangul(IBM Plex Sans KR 한글 서브셋) · JetBrains Mono |
 | Markdown | react-markdown · remark-gfm · rehype-raw · rehype-sanitize |
 | 코드 강조 | highlight.js |
 | 검증 | Node.js Test Runner · Playwright · GitHub Actions |
@@ -75,7 +75,7 @@ tests/                     단위 테스트·브라우저 테스트
 
 ### 글꼴
 
-본문 글꼴 `Portfolio Sans`는 [Pretendard](https://github.com/orioncactus/pretendard) 1.3.9(SIL Open Font License 1.1)에서 사이트에 쓰인 글자만 남긴 파일입니다. OFL에 따라 글자를 줄인 글꼴에는 원래 이름을 쓰지 않으며, 라이선스 전문은 [`public/fonts/OFL.txt`](public/fonts/OFL.txt)에 있습니다. 라벨·파일명·날짜의 영문과 숫자는 JetBrains Mono를 사용합니다.
+본문 글꼴 `Portfolio Sans`는 [Pretendard](https://github.com/orioncactus/pretendard) 1.3.9(SIL Open Font License 1.1)에서 사이트에 쓰인 글자만 남긴 파일입니다. OFL에 따라 글자를 줄인 글꼴에는 원래 이름을 쓰지 않으며, 라이선스 전문은 [`public/fonts/OFL.txt`](public/fonts/OFL.txt)에 있습니다. 라벨·파일명·날짜의 영문과 숫자는 JetBrains Mono를 사용합니다. 한글은 [IBM Plex Sans KR](https://github.com/IBM/plex)(SIL Open Font License 1.1)에서 사이트에 쓰인 한글만 남긴 `Portfolio Hangul`로 그리며, 라이선스 전문은 [`public/fonts/OFL-IBM-Plex.txt`](public/fonts/OFL-IBM-Plex.txt)에 있습니다. 이력서 본문은 Portfolio Sans를 사용합니다.
 
 글이나 문구에 새 글자가 추가되면 단위 테스트가 빠진 글자를 알려 줍니다. 이때 `pnpm fonts:build`로 글꼴을 다시 만듭니다.
 

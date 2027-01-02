@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { baseUrl } from '@/shared/config/site';
 import { shareCard } from '@/shared/lib/seo';
 import ResumeDocument from './resume-document';
@@ -14,5 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function ResumePage() {
+  // Vercel 배포(운영 · 미리보기)에는 이력서를 두지 않는다. VERCEL_ENV가 없는 로컬 · CI 빌드에서만 열린다.
+  if (process.env.VERCEL_ENV) notFound();
   return <div className={styles.classic}><ResumeDocument /></div>;
 }

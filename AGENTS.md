@@ -48,15 +48,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - 경력 사실의 원본은 `src/shared/data/career-data.ts`의 `work`다. 이력 서술 기준과 제출용 이력서 규칙은 비공개 문서 `port/작업기준_비공개.md`를 따른다.
 - 홈 tasks는 `work`의 요약 `main.how` · `main.kpi`를 쓰고, 이력서는 `points`를 쓴다. 플랫폼은 공식 이름(`효성CMS+` · `효성CMS+ 커넥트` · `효성CMS+ 스퀘어` · `아이빌`)으로 쓴다.
 - 블로그 Markdown 본문은 고치지 않는다(velog 동기화 해시). 표시 방식은 `src/shared/markdown` 렌더러에서 바꾼다.
-- `/resume`은 누구나 볼 수 있는 공개 이력서이고 8쪽이다(주요 과제 8개 최신순 · 쪽당 4개, 민감 정보 없음). 화면 기본 배율은 폭 맞춤이고, 낮은 데스크톱 구간(`global.css`와 같음)에서는 한 단계(25%) 작게 시작한다(`resume-pager.tsx`). 첫 배율은 인라인 스크립트가 그리기 전에 정한다(`resume-scale.ts`). 1쪽 경력 아래에 담당 플랫폼 표가 있다. 본문의 `break-all`은 줄 끝을 맞추려는 의도된 설정이다. AI 활용 경험은 AI 활용 능력을 기준으로 쓴다.
+- `/resume`은 Vercel 배포에서 404이고(`VERCEL_ENV`가 있으면 `notFound()`) 로컬 · CI 빌드에서만 열린다. 8쪽이다(주요 과제 6개 최신순 · 쪽당 4개, 민감 정보 없음). 화면 기본 배율은 폭 맞춤이고, 낮은 데스크톱 구간(`global.css`와 같음)에서는 한 단계(25%) 작게 시작한다(`resume-pager.tsx`). 첫 배율은 인라인 스크립트가 그리기 전에 정한다(`resume-scale.ts`). 1쪽 경력 아래에 담당 플랫폼 표가 있다. 홈 사이드바의 이력서 버튼은 `pnpm dev`에서만 보인다. 본문의 `break-all`은 줄 끝을 맞추려는 의도된 설정이다. AI 활용 경험은 AI 활용 능력을 기준으로 쓴다.
 - 인쇄 버튼 문구는 모든 화면에서 `인쇄 | PDF 저장`이다. iOS WebKit 인쇄는 쪽 높이를 내용 높이로 둔다(`global.css`).
 
 ## 글꼴
 
 - 본문 글꼴은 Pretendard에서 사이트 글자만 남긴 `Portfolio Sans`다. OFL상 `Pretendard`라고 부르지 않는다.
 - `tests/fonts.test.ts`가 실패하면 `pnpm fonts:build`를 실행한다.
-- 라벨 한글은 본문 글꼴로 그린다.
-- 원본 `Pretendard-*.woff`는 `assets/fonts/`에 있다(공유 카드 이미지와 글꼴 만들기 원본, 공개 경로 밖).
+- 한글은 본문 · 라벨 모두 IBM Plex Sans KR에서 사이트 한글만 남긴 `Portfolio Hangul`로 그린다(`unicode-range`, OFL상 `Plex`라고 부르지 않는다). 영문 글꼴은 그대로다. 이력서 종이 본문은 `--font-paper`로 제외한다.
+- 원본 `Pretendard-*.woff` · `IBMPlexSansKR-*.woff2`는 `assets/fonts/`에 있다(공유 카드 이미지와 글꼴 만들기 원본, 공개 경로 밖).
 
 ## 분석
 
@@ -65,4 +65,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## 검증
 
 - `pnpm run check` → `pnpm run test:e2e`. e2e는 3100 포트를 쓴다.
-- 운영 점검은 `pnpm monitor`(GitHub Actions `Monitor`가 매일 실행). CSP는 보고 전용이고 위반은 `report-to` · `report-uri`로 `/api/csp-report`에 받는다(Chrome의 `report-to`는 HTTPS에서만 동작).
+- 운영 점검은 `pnpm monitor`(GitHub Actions `Monitor`가 매일 실행, `/resume`은 404인지 확인). CSP는 보고 전용이고 위반은 `report-to` · `report-uri`로 `/api/csp-report`에 받는다(Chrome의 `report-to`는 HTTPS에서만 동작).

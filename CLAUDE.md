@@ -77,10 +77,13 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
   - 줄인 글꼴은 OFL상 수정 버전이라 `Pretendard`라고 부르지 않는다. 저작권 · 라이선스 정보는 글꼴 안에 그대로 두고 전문은 `public/fonts/OFL.txt`.
   - 원본 `assets/fonts/Pretendard-Medium.woff` · `-Bold.woff`는 공유 카드 이미지(`/api/og`가 파일로 읽음)와 글꼴 만들기 원본이다. 화면에서 받지 않으므로 `public/` 밖에 둔다.
   - 새 글자가 생기면 `tests/fonts.test.ts`가 실패한다. `pnpm fonts:build`(글자 목록 `scripts/fonts/portfolio-sans-characters.json`)를 실행한다.
+  - 한글: `Portfolio Hangul` = IBM Plex Sans KR 1.001(SIL OFL 1.1)에서 사이트에 쓰인 한글만 남긴 woff2 두 파일(`public/fonts/portfolio-hangul-medium.woff2` · `-bold.woff2`). `unicode-range`로 한글에만 쓰여 `--font-sans` · `--font-code`의 한글이 모두 이 글꼴이다. 영문 · 숫자 글꼴은 바꾸지 않는다. 400~500은 Medium, 600~900은 Bold.
+  - 'Plex'는 OFL 예약 이름이라 줄인 글꼴을 Plex라고 부르지 않는다. 전문은 `public/fonts/OFL-IBM-Plex.txt`, 원본은 `assets/fonts/IBMPlexSansKR-Medium.woff2` · `-Bold.woff2`.
+  - 이력서 종이 본문은 한글 글꼴을 빼고 `--font-paper`(Portfolio Sans)로 그린다(`resume-theme.module.css` · `resume-viewer.module.css`).
   - 대체 글꼴 `Portfolio Sans Fallback`은 Windows 맑은 고딕을 Pretendard 폭에 맞춘 묶음이다(글꼴 교체 때 흔들림 감소).
-  - 라벨 · 파일명 · 날짜(`font-code`): 영문 · 숫자는 JetBrains Mono(`next/font`), 그 안의 한글은 본문 글꼴.
+  - 라벨 · 파일명 · 날짜(`font-code`): 영문 · 숫자는 JetBrains Mono(`next/font`), 그 안의 한글은 `Portfolio Hangul`.
 - 공통 영역: `@/shared/ui/pane`(파일 탭 머리, 오른쪽 `action` 자리), 탭으로 나뉜 영역은 `@/shared/ui/pane-tabs`.
-- 화면 아래 정렬 값은 `global.css` CSS 변수로만 바꾼다: `--bottom-mask`(1024px 이상 96px, 높이 760px 이하 45px) · `--home-width` 1152px · `--home-gutter` 48px · `--document-width` 794px · `--floating-size` 44px · `--floating-gap` 48px · `--floating-edge`(1024px 미만 12px, 이상 24px) · `--sidebar-top`(38px, 높이 760px 이하 32px) · `--sidebar-name-offset` 42px.
+- 화면 아래 정렬 값은 `global.css` CSS 변수로만 바꾼다: `--bottom-mask`(1024px 이상 96px, 높이 760px 이하 45px) · `--home-width` 1152px · `--home-gutter` 48px · `--document-width` 794px · `--floating-size` 44px · `--floating-gap` 48px · `--floating-edge`(1024px 미만 12px, 이상 24px) · `--sidebar-top`(38px, 높이 760px 이하 32px) · `--sidebar-name-offset` 43px.
 - 문구 부호: 긴 줄표(—) 금지. 기간은 일반 하이픈 `-`, 나열은 `·`, 제목 구분자는 `|`.
 - 모든 컴포넌트는 모바일 우선 반응형.
 - 파비콘(`src/app/icon.svg`)과 공유 카드 아이콘은 겹친 마름모, 색 `#4fc1ff` · 바탕 `#252526`.
@@ -90,12 +93,13 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
 ### 홈
 - 탭 제목 `김상훈 | 개발자 포트폴리오`.
 - 사이드바 목차와 영역 머리는 파일 이름(`navItems[].file`): `about.md · experience/ · tasks/ · side-projects/ · posts/ · contact.md`. 탭으로 나뉜 영역은 폴더(`/`)로 표시한다.
-- experience: `경력 / 학력 / 교육 / 기술` 탭.
+- experience: `경력 / 학력 / 교육 / 수상 / 기술` 탭.
   - 경력은 회사 · 직함 · 역할 3줄.
   - 학력은 `resume-data.ts`의 `education`(이력서와 공용).
   - 교육은 `profile-data.ts`의 `training`(기간 · 과정 · 기관 · 시간).
+  - 수상은 `profile-data.ts`의 `awards`(날짜 · 상 이름 · 기관, 이력서와 같은 데이터).
   - 기술은 `site-data.tsx`의 `majorSkills`: AI · Collaboration · Language · Framework · Etc 순. 실무가 아닌 것도 섞어 보여 준다. Etc는 Oracle · Kafka · Elasticsearch · Kubernetes · AWS.
-- tasks: `프로젝트 / 회사` 두 탭(회사 탭 이름은 `company.name`). 프로젝트는 신규 구축 3건(세무사CMS+ · 브랜치매니저 · 전자계약)이고, 두 탭 모두 설명까지 보여 준다.
+- tasks: `프로젝트 / 회사` 두 탭(회사 탭 이름은 `company.name`). 프로젝트는 신규 구축 3건(세무사CMS+ · 브랜치매니저 · 전자계약)이고, 회사 탭은 보정 대상 영속화 · EAI 연계 전환 2건을 뺀 주요 과제다(`tasks.tsx` `homeHiddenIds`, 이력서에서도 빠지고 데이터만 보관). 두 탭 모두 설명까지 보여 준다.
 - `PaneTabs`는 WAI-ARIA 탭 패턴이다. 선택된 탭만 Tab 정지점이고, ← → Home End로 옮긴다. 탭 내용은 tabIndex 0이고, 숨은 탭 내용도 HTML에 들어 있다.
 - side-projects: 슬라이드는 `project-carousel.tsx`의 `ProjectSlide` 컴포넌트다. 왼쪽은 `context` · `title`, 오른쪽은 CSS 브라우저 틀 안의 캡처 `image`.
   - 캡처는 WebP다: CMS+ · Salesync는 `screen.webp`, 나머지는 `preview.webp`. 새 프로젝트는 캡처 한 장과 데이터만 추가한다.
@@ -103,6 +107,7 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
   - 모바일 조작부는 오른쪽 정렬, 1024px 이상은 양 끝 배치.
 - posts 영역: id · 주소 `/#posts`. `더보기 ›`는 탭 줄 오른쪽 끝(`Pane`의 `action`).
 - contact: 이메일 복사 결과는 아이콘으로만 보인다(성공 ✓ `--accent`, 실패 ✕ `--error`). 성공은 2초, 실패는 6초 뒤 복사 아이콘으로 돌아간다(실패 안내 `title`을 읽을 시간). 상태 문구는 화면 낭독기에만 읽힌다.
+- 사이드바 이력서 버튼은 `pnpm dev`(`NODE_ENV=development`)에서만 그린다. 운영 빌드에는 없다.
 - 사이드바 하단 아이콘: GitHub · LinkedIn · 이메일 · RSS. Velog 프로필 링크는 두지 않는다(블로그 글 동기화 출처로만 쓴다).
 - 하단 ©는 lucide `Copyright` 아이콘(12px, 선 굵기 2.4, `align-[-0.14em]`). 화면 낭독기는 숨긴 `©` 글자를 읽는다.
 - 개인정보 처리방침은 하단 링크로 여는 모달(`features/privacy-notice`)이다. 본문 여백은 데스크톱 40px, 640px 미만 24px로, 글자 기준 위아래와 좌우가 같다.
@@ -127,9 +132,9 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
 - 페이지 버튼: 1쪽의 « ‹, 마지막 쪽의 › »는 자리만 남기고 보이지 않는다(`invisible`, 쪽 번호 위치가 밀리지 않음). 결과가 한 쪽이면 `1`만 보인다.
 
 ### 이력서 (`/resume`)
-- `/resume`은 누구나 볼 수 있는 공개 웹사이트 이력서다. 수치 등 민감 정보를 넣지 않는다.
+- `/resume`은 Vercel 배포(운영 · 미리보기)에서 404다(`page.tsx`가 `VERCEL_ENV`가 있으면 `notFound()`). 로컬 개발 서버와 CI 빌드(e2e)에서만 열린다. 공개 저장소라 수치 등 민감 정보를 넣지 않는다.
 - 쪽 구성: 1쪽 소개 · 프로젝트 · 주요 과제 2쪽 · 그 외 과제 · 기타 3쪽(AI 활용 경험과 기술 스택 · 학력과 교육 · 수상과 자격증), 모두 8쪽.
-- 주요 과제는 8개로, `resume-document.tsx`가 `career-data.ts`의 기간으로 최신순 정렬해 쪽당 4개씩 싣는다. 이력서에는 별도 상세 설명 쪽이 없다.
+- 주요 과제는 6개로, `resume-document.tsx`가 `career-data.ts`의 기간으로 최신순 정렬해 쪽당 4개씩 싣는다. 이력서에는 별도 상세 설명 쪽이 없다.
 - 1쪽 경력 아래에 `담당 플랫폼` 표(공식 이름 | 설명, `career-data.ts` `platforms`)가 있다. 기술 스택 표와 같은 CSS 규칙을 쓴다.
 - 화면 기본 배율은 폭 맞춤(최대 100%)이다. 낮은 데스크톱(`(min-width: 1024px) and (max-height: 760px)`, `global.css`와 같은 구간)에서는 확대 · 축소 한 단계(25%)만큼 작게 시작한다(`resume-pager.tsx`). `너비 맞춤` 버튼은 이 기본 배율로 되돌린다.
 - 첫 배율은 문서 영역 바로 뒤 인라인 스크립트가 실제 너비를 재 `--resume-scale`(CSS 변수)로 넣는다(하이드레이션 전에 100%로 그렸다 줄어드는 것 방지). 공식은 `resume-scale.ts` 한 곳이고 스크립트에는 `toString()`으로 들어가므로 그 함수들은 바깥 값을 참조하지 않는다.
@@ -155,7 +160,7 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
 ## 6. 콘텐츠
 
 - 경력 사실의 단일 원본은 `src/shared/data/career-data.ts`의 `work`다. 홈 tasks와 이력서 본문(`title` · `points` · `platform` · `team` · `role` · `tech`)이 같은 항목을 쓴다. 화면별 용어 치환은 두지 않고, 원본 문구 자체를 확정 표현으로 관리한다.
-  - 홈 tasks는 `points`가 아니라 요약 `main.how`(과제마다 두 줄) · `main.kpi`를 쓴다.
+  - 홈 tasks는 `points`가 아니라 요약 `main.how` · `main.kpi`를 쓴다. `main.how` · `main.kpi`는 명사형으로 쓴다. 설명은 회사 탭 과제마다 두 줄, 프로젝트 탭 3줄이다.
   - 플랫폼은 공식 이름 `효성CMS+` · `효성CMS+ 커넥트` · `효성CMS+ 스퀘어` · `아이빌`로 쓴다.
 - `site-data.tsx`: `profile` · `aboutIntro` · `aboutKeyTerms` · `majorSkills` · `trackRecord` · `projects` · `navItems`.
   - `aboutKeyTerms`는 본문과 글자가 정확히 같아야 굵게 표시된다(다르면 오류 없이 굵게만 사라진다).
@@ -186,7 +191,7 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
 - 이력서 검색 설명: `김상훈 이력서 - 결제·정산이 고객에게 닿는 채널계를 담당하는 …`(메타 문구에 긴 줄표 금지).
 - 검색 결과용 설명은 각 페이지에서 `metadata.other.description`으로 넣는다. `metadata.description`을 쓰면 Next.js가 공유 카드 설명으로 복사한다.
 - 공유 카드(OG · X)는 모든 링크가 같다(`shared/lib/seo.ts` `shareCard(url)`).
-  - 제목 `김상훈 | 개발자 포트폴리오`, 설명 `profile.intro`, 이미지 `/api/og`.
+  - 제목 `김상훈 | 개발자 포트폴리오`, 설명 `profile.intro`(사이드바에는 보이지 않는 데이터), 이미지 `/api/og`.
   - 페이지마다 다른 건 주소(og:url)뿐이다. 블로그 글은 종류만 `article`(발행일 · 수정일)이다.
 - `/api/og`는 한 가지 모양뿐이다: 왼쪽 위 마름모 아이콘 + `portfolio` + 파일 탭 모양.
 - 홈 구조화 데이터는 `@graph`로 WebSite(`#website`) · ProfilePage(`#profile`) · Person(`#person`)을 @id로 연결한다.
@@ -211,7 +216,7 @@ Feature-Sliced Design. 의존 방향은 `app → widgets → features · entitie
 - e2e: 홈 · 블로그 탐색 · 테마 · 검색 · 반응형 · 포커스와 가림 띠 · 고정 줄 · 탭 키보드 · 모바일 목차 버튼 · 이력서 이동 · 확대 · 하이드레이션 전 첫 배율 · 인쇄 쪽 수 · 앱 안 인쇄 안내 · 글 article 정보 · 이동 스피너.
 - `pnpm dev:open`: 개발 서버가 준비되면 브라우저를 연다.
 - `pnpm fonts:build` · `pnpm content:check` / `content:sync` · `pnpm images:check` · `pnpm links:check` · `pnpm monitor` · `pnpm measure`.
-- `pnpm monitor`는 운영 사이트의 `/` · `/posts` · `/sitemap.xml` · `/rss` · `/llms.txt` · `/api/og` · `/resume` · RSS 첫 글을 점검한다. GitHub Actions `Monitor`(`.github/workflows/monitor.yml`)가 매일 한국 시간 오전 9시에 실행한다.
+- `pnpm monitor`는 운영 사이트의 `/` · `/posts` · `/sitemap.xml` · `/rss` · `/llms.txt` · `/api/og` · RSS 첫 글을 점검하고, `/resume`은 404인지 확인한다. GitHub Actions `Monitor`(`.github/workflows/monitor.yml`)가 매일 한국 시간 오전 9시에 실행한다.
 - `content:sync`는 바뀐 글과 지문 목록을 모두 임시 파일에 쓴 뒤 한꺼번에 교체하고, 지문 목록은 마지막에 교체한다(쓰기 실패 시 원본 유지).
 
 ## 10. 보류 항목

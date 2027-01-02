@@ -36,7 +36,8 @@ test('Velog sync is read-only by default, preserves summaries and refuses local 
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
-test('Velog sync leaves posts and the manifest untouched when a staged write fails', () => {
+// Windows는 chmod로 폴더 쓰기를 막지 못해 실패 조건을 만들 수 없으므로 건너뛴다(CI Linux에서 검사한다).
+test('Velog sync leaves posts and the manifest untouched when a staged write fails', { skip: process.platform === 'win32' }, () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-sync-fail-'));
   const posts = path.join(root, 'posts');
   try {

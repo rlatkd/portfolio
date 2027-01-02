@@ -1,12 +1,12 @@
 import { PaneTabs } from '@/shared/ui/pane-tabs';
 import { company, companyRoles } from '@/shared/data/career-data';
 import { education } from '@/shared/data/resume-data';
-import { training } from '@/shared/data/profile-data';
+import { training, awards } from '@/shared/data/profile-data';
 import { majorSkills } from '@/shared/data/site-data';
 
 // 회사 정보는 이력서 1쪽 경력 칸과 같은 데이터·구성(회사·기간·직함·역할 3줄)으로 보여 준다.
 // 프로젝트와 주요 과제는 아래 tasks 영역(widgets/tasks)에 있다.
-// tasks처럼 머리를 `경력 / 학력 / 교육 / 기술` 탭으로 나눈다. 학력은 이력서와 같은 데이터(resume-data.ts education), 교육은 profile-data.ts training을 쓴다.
+// tasks처럼 머리를 `경력 / 학력 / 교육 / 수상 / 기술` 탭으로 나눈다. 학력은 이력서와 같은 데이터(resume-data.ts education), 교육 · 수상은 profile-data.ts training · awards를 쓴다.
 const career = (
   <>
     <p className='flex flex-wrap items-baseline justify-between gap-x-3'>
@@ -63,6 +63,21 @@ const course = (
   </dl>
 );
 
+// 수상은 교육 탭과 같은 배치(날짜 칸 · 상 이름 · 아랫줄 기관)다.
+const award = (
+  <dl className='grid gap-y-3 sm:grid-cols-[auto_1fr] sm:gap-x-4'>
+    {awards.map((a) => (
+      <div key={a.id} className='grid sm:contents'>
+        <dt className='font-code text-[13px] tabular-nums text-muted'>{a.date}</dt>
+        <dd>
+          <span className='block font-semibold text-fg-strong'>{a.title}</span>
+          <span className='block text-muted'>{a.org}</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
 // 기술 탭은 분야 이름 + 칩(사이드 프로젝트 기술 칩과 같은 모양)
 const tech = (
   <dl className='grid gap-y-3 sm:grid-cols-[auto_1fr] sm:gap-x-6'>
@@ -84,11 +99,12 @@ export default function Experience() {
     <PaneTabs
       id='experience'
       name='experience'
-      ariaLabel='경력 · 학력 · 교육 · 기술'
+      ariaLabel='경력 · 학력 · 교육 · 수상 · 기술'
       tabs={[
         { key: 'career', label: '경력', content: career },
         { key: 'education', label: '학력', content: school },
         { key: 'training', label: '교육', content: course },
+        { key: 'award', label: '수상', content: award },
         { key: 'tech', label: '기술', content: tech },
       ]}
     />

@@ -16,7 +16,7 @@ const byId = (id: string) => work.find(entry => entry.id === id)!;
 const datedPeriod = (item: WorkEntry) => item.period.match(/^\d{4}\.\d{2}/)?.[0] ?? '';
 const projectWork = ['branch-manager', 'e-contract'].map(byId);
 // 주요 과제: 최신순, 쪽당 4개
-const mainWork = ['billing-persistence', 'eai-integration', 'oz-report', 'sparrow', 'export', 'settlement', 'recovery', 'integration'].map(byId).sort((a, b) => datedPeriod(b).localeCompare(datedPeriod(a)));
+const mainWork = ['oz-report', 'sparrow', 'export', 'settlement', 'recovery', 'integration'].map(byId).sort((a, b) => datedPeriod(b).localeCompare(datedPeriod(a)));
 const workPerPage = 4;
 const workPages = Array.from({ length: Math.ceil(mainWork.length / workPerPage) }, (_, index) => mainWork.slice(index * workPerPage, (index + 1) * workPerPage));
 

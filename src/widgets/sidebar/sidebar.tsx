@@ -27,16 +27,17 @@ export default function Sidebar() {
           <a href='/'>{profile.name}</a>
         </h1>
         <p className='mt-1 font-code text-lg text-fg'>{profile.role}</p>
-        <p className='mt-5 max-w-sm whitespace-pre-line leading-7 text-fg'>{profile.intro}</p>
 
-        {/* 이력서 — 별도 페이지 */}
-        <a
-          href='/resume'
-          className='mt-[23px] inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 font-code text-[13px] text-fg-strong transition-colors hover:border-accent hover:text-accent'
-        >
-          <FileText size={14} aria-hidden='true' />
-          이력서
-        </a>
+        {/* 이력서 버튼은 로컬 개발 서버에서만 보인다. /resume 페이지 자체는 그대로 열린다. */}
+        {process.env.NODE_ENV === 'development' && (
+          <a
+            href='/resume'
+            className='mt-[23px] inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 font-code text-[13px] text-fg-strong transition-colors hover:border-accent hover:text-accent'
+          >
+            <FileText size={14} aria-hidden='true' />
+            이력서
+          </a>
+        )}
 
         {/* 목차 (데스크톱) — 탐색기의 파일 목록 */}
         <nav aria-label='포트폴리오 목차' className='mt-10 hidden font-code text-[14px] lg:block'>

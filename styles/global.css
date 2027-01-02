@@ -19,6 +19,24 @@
   font-display: swap;
 }
 
+/* 한글 글꼴 Portfolio Hangul = IBM Plex Sans KR에서 사이트에 쓰인 한글만 남긴 굵기별 한 파일(pnpm fonts:build).
+   unicode-range로 한글에만 쓰여 --font-sans · --font-code의 한글이 이 글꼴로 보인다. 영문 · 숫자는 기존 글꼴 그대로다.
+   굵기 연결은 400~500 Medium, 600~900 Bold다. 이력서 종이 본문은 --font-paper로 제외한다. */
+@font-face {
+  font-family: 'Portfolio Hangul';
+  src: url('~@public/fonts/portfolio-hangul-medium.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF;
+}
+@font-face {
+  font-family: 'Portfolio Hangul';
+  src: url('~@public/fonts/portfolio-hangul-bold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7A3, U+D7B0-D7FF;
+}
+
 /* 본문 글꼴(Portfolio Sans = Pretendard 글자)이 도착하기 전 잠깐 보이는 대체 글꼴(Windows 맑은 고딕)의 글자 폭을 Pretendard에 맞춘다.
    폭이 다르면 글꼴이 바뀌는 순간 줄 바꿈 · 자동 폭 칸(경력 탭 등)이 다시 계산돼 화면이 흔들린다(CLS).
    size-adjust = 사이트 글(홈 · 글 2편)을 두 글꼴로 그려 잰 폭 비율. 한글은 86.43%, 그 외 글자는 굵기별로 103.78% · 100.24%,
@@ -40,7 +58,9 @@
 
 /* ───────────────────────── 폰트 (restyart 동일: 산세리프 Pretendard) ───────────────────────── */
 :root {
-  --font-sans: 'Portfolio Sans', 'Portfolio Sans Fallback', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  /* 이력서 종이 본문용: 한글 코드 글꼴을 빼고 Portfolio Sans로 그린다. */
+  --font-paper: 'Portfolio Sans', 'Portfolio Sans Fallback', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-sans: 'Portfolio Hangul', var(--font-paper);
 }
 
 /* ───────────────────────── 시맨틱 토큰 (라이트) ───────────────────────── */
@@ -151,9 +171,8 @@ html {
 
 body {
   /* 고정폭 글꼴 변수(next/font)가 body에 붙으므로 여기서 정의한다.
-     라벨 · 파일명 · 날짜의 영문 · 숫자는 JetBrains Mono, 그 안의 한글은 본문 글꼴(Portfolio Sans)로 그린다.
-     이전에는 한글을 나눔고딕코딩으로 그려 페이지마다 한글 조각 파일 4~8개(37~79KB)를 따로 받았다. 이제 추가 파일이 없다. */
-  --font-code: var(--font-jetbrains), 'Portfolio Sans', 'Portfolio Sans Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+     라벨 · 파일명 · 날짜의 영문 · 숫자는 JetBrains Mono, 그 안의 한글은 본문과 같은 한글 글꼴(Portfolio Hangul)로 그린다. */
+  --font-code: var(--font-jetbrains), 'Portfolio Hangul', 'Portfolio Sans', 'Portfolio Sans Fallback', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   /* 스크롤바가 생겨도 화면 전체 폭을 기준으로 문서를 중앙에 배치한다. */
   width: 100vw;
   background: transparent;
@@ -325,7 +344,7 @@ table {
      --sidebar-top: 사이드바 위 여백(낮은 화면 2rem). --sidebar-name-offset: 사이드바 위 끝에서 이름 글자 위 끝까지
      (◉ portfolio 줄 + mt-3 + 40px 이름 줄의 위쪽 행간과 글자 위 빈칸). 본문 위 여백 = 둘의 합. */
   --sidebar-top: 38px;
-  --sidebar-name-offset: 42px;
+  --sidebar-name-offset: 43px;
 }
 @media (min-width: 1024px) { :root { --bottom-mask: 96px; --floating-edge: 24px; } }
 @media (min-width: 1024px) and (max-height: 760px) { :root { --bottom-mask: 45px; } }

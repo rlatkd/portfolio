@@ -1,4 +1,6 @@
-export const monitoredPaths = ['/', '/posts', '/sitemap.xml', '/rss', '/llms.txt', '/api/og', '/resume'];
+export const monitoredPaths = ['/', '/posts', '/sitemap.xml', '/rss', '/llms.txt', '/api/og'];
+// 운영에는 없어야 하는 주소. 404가 아니면 실패한다.
+export const hiddenPaths = ['/resume'];
 const decodeXml = text => text.replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&apos;', "'");
 
 export async function inspectSite({ origin, canonicalOrigin = origin, request = fetch }) {
@@ -31,6 +33,10 @@ export async function inspectSite({ origin, canonicalOrigin = origin, request = 
     }
     results.push(endpoint);
   }
+  for (const endpoint of hiddenPaths) {
+    const response = await request(origin + endpoint, { signal: AbortSignal.timeout(20000), redirect: 'error' });
+    if (response.status !== 404) throw new Error(`${endpoint}: expected HTTP 404, got ${response.status}`);
+  }
   const article = await request(origin + firstArticle, { signal: AbortSignal.timeout(20000), redirect: 'error' });
   if (!article.ok) throw new Error(`${firstArticle}: HTTP ${article.status}`);
   const body = await article.text();
@@ -44,5 +50,5 @@ function assertPage(body, endpoint, origin) {
   const canonical = origin + (endpoint === '/' ? '' : endpoint);
   if (!body.includes('<h1') || !body.includes(`rel="canonical" href="${canonical}"`)) throw new Error(`${endpoint}: missing content or incorrect canonical`);
   const noindex = /<meta name="robots" content="[^"]*noindex/.test(body);
-  if (endpoint === '/resume' ? !noindex : noindex) throw new Error(`${endpoint}: incorrect indexing policy`);
+  if (noindex) throw new Error(`${endpoint}: incorrect indexing policy`);
 }

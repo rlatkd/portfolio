@@ -166,10 +166,10 @@ test('search, resume, privacy and short-screen readability work', async ({ page,
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${baseUrl}/posts?q=Elasticsearch`);
   await page.goto('/posts?q=not-a-real-search-result');
   await expect(page.getByRole('status')).toContainText('0개');
-  // 이력서는 사이드바의 별도 버튼으로 연결하고, 검색 노출과 사이트맵에서는 제외한다
+  // 이력서 버튼은 운영 빌드에서 보이지 않는다. 페이지는 주소로 열리고, 검색 노출과 사이트맵에서는 제외한다
   await page.goto('/');
-  await page.locator('header a[href="/resume"]').click();
-  await expect(page).toHaveURL(/\/resume$/);
+  await expect(page.locator('header a[href="/resume"]')).toHaveCount(0);
+  await page.goto('/resume');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('김상훈');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page).toHaveTitle('resume');
@@ -252,11 +252,11 @@ test('keyboard focus and its focus ring stay above the bottom mask', async ({ pa
   }
 });
 
-// 탭(경력 · 학력 · 교육 · 기술)은 WAI-ARIA 탭 패턴대로 선택된 탭만 Tab 정지점이고 방향키 · Home · End로 옮긴다.
+// 탭(경력 · 학력 · 교육 · 수상 · 기술)은 WAI-ARIA 탭 패턴대로 선택된 탭만 Tab 정지점이고 방향키 · Home · End로 옮긴다.
 test('pane tabs move with arrow, Home and End keys', async ({ page }) => {
   await page.goto('/');
-  const tabs = page.getByRole('tablist', { name: '경력 · 학력 · 교육 · 기술' }).getByRole('tab');
-  await expect(tabs).toHaveCount(4);
+  const tabs = page.getByRole('tablist', { name: '경력 · 학력 · 교육 · 수상 · 기술' }).getByRole('tab');
+  await expect(tabs).toHaveCount(5);
   await expect(tabs.nth(0)).toHaveAttribute('tabindex', '0');
   await expect(tabs.nth(1)).toHaveAttribute('tabindex', '-1');
   await tabs.nth(0).focus();
@@ -265,11 +265,11 @@ test('pane tabs move with arrow, Home and End keys', async ({ page }) => {
   await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel', { name: '학력' })).toBeVisible();
   await page.keyboard.press('End');
-  await expect(tabs.nth(3)).toBeFocused();
+  await expect(tabs.nth(4)).toBeFocused();
   await page.keyboard.press('ArrowRight');
   await expect(tabs.nth(0)).toBeFocused();
   await page.keyboard.press('ArrowLeft');
-  await expect(tabs.nth(3)).toBeFocused();
+  await expect(tabs.nth(4)).toBeFocused();
   await page.keyboard.press('Home');
   await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
   await page.keyboard.press('Tab');
